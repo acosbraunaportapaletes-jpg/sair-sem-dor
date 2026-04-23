@@ -1,0 +1,27 @@
+Here's the thread:
+
+---
+
+**1/8**
+Na semana passada um dono de empresa me contou: "Meu gerente de 7 anos pediu demissão numa sexta. Na segunda, ninguém sabia abrir o sistema de faturamento." Isso acontece mais do que você imagina.
+
+**2/8**
+O conhecimento mais valioso da sua empresa não está em nenhum documento. Está na cabeça de 2 ou 3 pessoas que fazem tudo funcionar no dia a dia.
+
+**3/8**
+Quando uma dessas pessoas sai, você não perde só um funcionário. Perde o "como" das coisas: os atalhos, os contatos, as manhas que ninguém nunca escreveu em lugar nenhum.
+
+**4/8**
+E aí começa o caos: retrabalho, erros que ninguém entende, clientes mal atendidos, e semanas até alguém conseguir fazer o básico de novo.
+
+**5/8**
+O problema não é falta de vontade de documentar. É que ninguém tem tempo, ninguém sabe por onde começar, e quando tenta, vira um documento que ninguém consulta.
+
+**6/8**
+SairSemDor resolve isso. A ferramenta extrai o conhecimento operacional do seu time de forma estruturada — antes que alguém vá embora e leve tudo junto.
+
+**7/8**
+Funciona pra empresas de 5 a 50 pessoas. Exatamente o tamanho onde cada pessoa carrega um pedaço crítico da operação e não existe processo formal pra nada 🎯
+
+**8/8**
+Se você já perdeu alguém e sentiu o impacto, sabe do que estou falando. Conheça o SairSemDor e pare de depender da memória dos outros → https://sair-sem-dor.vercel.app

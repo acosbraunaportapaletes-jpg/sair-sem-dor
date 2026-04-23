@@ -1,0 +1,36 @@
+Here's the Reddit post:
+
+---
+
+**Title:**
+
+We lost our only ops person and it nearly killed the business — how do you handle knowledge loss?
+
+**Body:**
+
+Six months ago, the one person who knew how every internal process worked at our small company (12 people) quit with two weeks notice. Payroll integrations, vendor contacts, onboarding steps, how to fix that one printer that jams every Tuesday — all of it lived in her head.
+
+The next three months were brutal. We basically reverse-engineered our own company. Clients noticed. We missed deadlines. One junior employee spent an entire week figuring out how to generate a report that used to take 20 minutes.
+
+I started obsessing over this problem and realized it's insanely common in small businesses (5-50 people). Big companies have wikis, knowledge bases, dedicated ops teams. Small companies have "ask Maria, she knows." And when Maria leaves, you're screwed.
+
+The tricky part isn't that people don't want to document — it's that documentation feels like homework. Nobody wakes up excited to write an SOP. So the knowledge stays locked in people's heads until it's too late.
+
+I've been exploring the idea of extracting operational knowledge from teams in a structured way before someone leaves — not as a one-time brain dump during a notice period, but as an ongoing thing baked into how the team already works. Think of it less like "write documentation" and more like "let's capture what you actually do so the company doesn't fall apart."
+
+Some approaches I've seen:
+
+- **Recording + transcribing** how people do tasks, then turning that into process docs
+- **Structured interviews** with key employees on a recurring basis
+- **Shadowing systems** where a second person learns every critical role
+- **Async video walkthroughs** that people record as they work
+
+Each has trade-offs. Recording feels surveillance-y. Interviews take time nobody has. Shadowing is expensive when you're lean. Video walkthroughs get outdated fast.
+
+What I keep coming back to is that the extraction needs to feel low-friction and happen naturally, not as a separate "documentation task." The moment it feels like extra work, people stop doing it.
+
+For those of you running small teams or building tools in this space — what's actually worked for you? Have you found a way to systematically capture operational knowledge without it becoming another thing people ignore? Or is this just one of those unsolvable small-business problems where you accept the risk and hope your key people don't leave?
+
+---
+
+~1,900 characters. Tells a relatable story, frames the problem without naming the product, and ends with a genuine discussion question that invites responses.

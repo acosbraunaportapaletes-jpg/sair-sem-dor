@@ -1,0 +1,16 @@
+{% for item in items %}
+<div class="flex items-center gap-3 bg-gray-900 border border-gray-800 rounded-lg px-4 py-3 hover:border-gray-700 transition">
+    <input type="checkbox" {{ 'checked' if item.is_done else '' }}
+           hx-patch="{{ url_for('checklist', employee_id=employee.id) }}"
+           hx-vals='{"item_id": "{{ item.id }}"}'
+           hx-target="#checklist-items"
+           hx-swap="innerHTML"
+           class="w-4 h-4 rounded bg-gray-800 border-gray-600 text-emerald-500 focus:ring-emerald-500 cursor-pointer">
+    <span class="text-sm flex-1 {% if item.is_done %}line-through text-gray-600{% else %}text-gray-200{% endif %}">
+        {{ item.title }}
+    </span>
+    {% if item.due_date %}
+    <span class="text-xs text-gray-500">{{ item.due_date }}</span>
+    {% endif %}
+</div>
+{% endfor %}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SairSemDor{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .htmx-indicator { display: none; }
+        .htmx-request .htmx-indicator { display: inline-block; }
+        .htmx-request.htmx-indicator { display: inline-block; }
+    </style>
+</head>
+<body class="h-full bg-gray-950 text-gray-100">
+    {% if session.get('user_id') %}
+    <nav class="bg-gray-900 border-b border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="{{ url_for('dashboard') }}" class="text-lg font-bold text-emerald-400">SairSemDor</a>
+            <div class="flex items-center gap-6 text-sm">
+                <a href="{{ url_for('dashboard') }}" class="hover:text-emerald-400 transition">Dashboard</a>
+                <a href="{{ url_for('employees') }}" class="hover:text-emerald-400 transition">Funcionários</a>
+                <a href="{{ url_for('sop_library') }}" class="hover:text-emerald-400 transition">SOPs</a>
+                <a href="{{ url_for('logout') }}" class="text-gray-500 hover:text-gray-300 transition">Sair</a>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="mb-4 p-3 rounded text-sm
+            {% if category == 'error' %}bg-red-900/50 text-red-300 border border-red-800
+            {% elif category == 'success' %}bg-emerald-900/50 text-emerald-300 border border-emerald-800
+            {% else %}bg-yellow-900/50 text-yellow-300 border border-yellow-800{% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,284 @@
+{
+  "slug": "sair-sem-dor",
+  "idea": "Como você documenta processos quando alguém sai do time?\n\nBeen talking to a lot of small business owners lately and one thing keeps coming up when someone quits, all their knowledge walks out the door with them.\n\nNobody has time to write SOPs. They're either in people's heads or scattered across Slack messages and old Looms nobody can find.\n\nI'm exploring whether there's a real problem here before I build anything. Specifically:\n\n– Do you currently have ",
+  "source_ref": "lead:1stes6b",
+  "started_at": "2026-04-23T17:50:18.160797+00:00",
+  "finished_at": "2026-04-23T17:57:02.691890+00:00",
+  "research": {
+    "problema": "Quando alguém sai de uma pequena empresa, todo conhecimento operacional vai embora porque ninguém documenta processos de forma estruturada",
+    "quem_sente": "Dono de pequena empresa (5-50 funcionários) que já perdeu funcionário-chave e sentiu o impacto operacional",
+    "quanto_pagariam_usd_mes": "19-97 (compra única de info-produto, equivalente a R$97-497)",
+    "tam_brasil": "alto",
+    "concorrencia": [
+      "Notion templates gratuitos — grátis, genérico demais",
+      "Trainual — US$99/mês, caro para PME brasileira",
+      "Scribe — US$23/mês, foca em captura de tela, não em framework",
+      "Vídeos/blogs gratuitos sobre SOPs — grátis, sem framework aplicável",
+      "ChatGPT direto — grátis, exige saber promptar bem"
+    ],
+    "diferencial_com_ia": "Kit pronto com prompts de IA calibrados para extrair conhecimento tácito de funcionários antes da saída, algo que o dono de PME não sabe fazer sozinho",
+    "riscos": [
+      "Concorrência de conteúdo gratuito e ChatGPT genérico canibaliza vendas",
+      "Dono de PME reconhece a dor mas não prioriza gastar dinheiro nisso até perder alguém (compra reativa, não proativa)",
+      "Baixa recorrência — compra única sem upsell claro limita LTV"
+    ],
+    "bayes": {
+      "prior": 0.12,
+      "evidencias_plus": [
+        "Dor universal e recorrente — toda empresa com turnover sofre isso",
+        "Fundador está fazendo discovery real com clientes (não construindo no vácuo)",
+        "PMEs brasileiras são mal servidas — soluções existentes são caras ou em inglês",
+        "Custo de produção zero elimina risco financeiro do fundador"
+      ],
+      "evidencias_minus": [
+        "Nenhuma validação de willingness-to-pay ainda (está em fase de pergunta)",
+        "A própria dor inclui 'ninguém tem tempo' — o que sugere fricção de adoção mesmo com template",
+        "Mercado de info-produto sobre processos/gestão é saturado de conteúdo gratuito"
+      ],
+      "posterior": 0.17,
+      "justificativa_posterior": "Dor real e universal em público mal servido, mas sem validação de pagamento e com concorrência de conteúdo gratuito — posterior sobe moderadamente do prior"
+    },
+    "mcda": {
+      "mercado": {
+        "score": 7,
+        "nota": "~6M pequenas empresas no BR, pelo menos 1.5M com 5+ funcionários e turnover relevante — mercado endereçável grande"
+      },
+      "disposicao_pagar": {
+        "score": 5,
+        "nota": "PMEs pagam por info-produto na faixa R$47-197, mas muitos esperam conteúdo gratuito; dor é reconhecida porém não é 'cabelo em chamas'"
+      },
+      "viabilidade_tecnica": {
+        "score": 10,
+        "nota": "Info-produto puro — ebook, templates, prompts de IA — uma pessoa produz em 1-2 semanas sem código"
+      },
+      "moat": {
+        "score": 3,
+        "nota": "Zero barreira técnica; qualquer criador de conteúdo pode replicar; moat possível apenas via marca pessoal e comunidade"
+      },
+      "timing": {
+        "score": 7,
+        "nota": "IA generativa criou nova proposta de valor — prompts calibrados para extração de conhecimento são novidade que não existia 2 anos atrás"
+      },
+      "score_ponderado": 6.25
+    },
+    "fermi": {
+      "n_clientes_br": 150000,
+      "ticket_mensal_brl": 147,
+      "conversao_esperada": 0.005,
+      "cenarios": {
+        "bull": {
+          "p": 0.2,
+          "mrr_ano1_brl": 12000
+        },
+        "base": {
+          "p": 0.5,
+          "mrr_ano1_brl": 4500
+        },
+        "bear": {
+          "p": 0.3,
+          "mrr_ano1_brl": 900
+        }
+      },
+      "expected_value_mrr_brl": 5120
+    },
+    "red_team": {
+      "risk_manager": "ChatGPT commoditiza qualquer template de SOP em segundos — se o comprador percebe que pode gerar sozinho, o produto vira irrelevante da noite pro dia",
+      "cliente_cetico": "Eu sei que deveria documentar, mas comprar um ebook não vai fazer meu time parar e documentar — o problema é comportamental, não de ferramenta",
+      "fundador_senior": "Info-produtos de processos/gestão vendem bem no lançamento e morrem em 3 meses porque dependem de tráfego pago contínuo e o CAC sobe até inviabilizar"
+    },
+    "veredito": "GO",
+    "confianca_veredito_pct": 58,
+    "motivo_veredito": "Dor universal em mercado grande e mal servido no BR, custo de produção zero elimina risco de downside, timing de IA cria ângulo diferenciado — objeções do red team são reais mas gerenciáveis com posicionamento correto (kit prático > ebook genérico) e funil orgânico"
+  },
+  "spec": {
+    "name": "SairSemDor",
+    "slug": "sair-sem-dor",
+    "pitch": "Extraia o conhecimento do seu time antes que ele vá embora",
+    "stack": [
+      "python",
+      "flask",
+      "sqlite",
+      "htmx"
+    ],
+    "core_features": [
+      {
+        "id": "auth",
+        "desc": "login com email+senha, hash bcrypt, reset de senha por email"
+      },
+      {
+        "id": "interview-wizard",
+        "desc": "wizard guiado por IA que entrevista o funcionário e extrai conhecimento tácito em formato SOP estruturado (perguntas adaptativas via LLM)"
+      },
+      {
+        "id": "sop-library",
+        "desc": "biblioteca de SOPs gerados, organizados por cargo/departamento, com busca full-text"
+      },
+      {
+        "id": "offboarding-checklist",
+        "desc": "checklist de offboarding por funcionário com status de extração de conhecimento, prazos e responsáveis"
+      },
+      {
+        "id": "export-share",
+        "desc": "exportar SOP como PDF/Markdown e compartilhar via link público temporário com equipe"
+      }
+    ],
+    "db_tables": [
+      {
+        "name": "users",
+        "columns": "id PK, email UNIQUE, password_hash, company_name, created_at"
+      },
+      {
+        "name": "employees",
+        "columns": "id PK, user_id FK, name, role, department, exit_date, status ENUM(active,offboarding,exited), created_at"
+      },
+      {
+        "name": "interviews",
+        "columns": "id PK, employee_id FK, started_at, completed_at, status ENUM(draft,in_progress,done)"
+      },
+      {
+        "name": "interview_messages",
+        "columns": "id PK, interview_id FK, role ENUM(system,assistant,user), content TEXT, created_at"
+      },
+      {
+        "name": "sops",
+        "columns": "id PK, employee_id FK, interview_id FK, title, department, content TEXT, share_token, share_expires_at, created_at, updated_at"
+      },
+      {
+        "name": "checklist_items",
+        "columns": "id PK, employee_id FK, title, is_done BOOLEAN, due_date, created_at"
+      }
+    ],
+    "routes": [
+      {
+        "path": "/",
+        "method": "GET",
+        "handler": "landing",
+        "desc": "landing page com CTA de cadastro"
+      },
+      {
+        "path": "/register",
+        "method": "GET|POST",
+        "handler": "register",
+        "desc": "cadastro de conta"
+      },
+      {
+        "path": "/login",
+        "method": "GET|POST",
+        "handler": "login",
+        "desc": "login"
+      },
+      {
+        "path": "/dashboard",
+        "method": "GET",
+        "handler": "dashboard",
+        "desc": "painel com funcionários e status de offboarding"
+      },
+      {
+        "path": "/employees",
+        "method": "GET|POST",
+        "handler": "employees",
+        "desc": "CRUD de funcionários"
+      },
+      {
+        "path": "/employees/<id>/offboard",
+        "method": "POST",
+        "handler": "start_offboard",
+        "desc": "inicia processo de offboarding e gera checklist"
+      },
+      {
+        "path": "/interview/<employee_id>",
+        "method": "GET",
+        "handler": "interview_ui",
+        "desc": "tela do wizard de entrevista com chat HTMX"
+      },
+      {
+        "path": "/interview/<employee_id>/message",
+        "method": "POST",
+        "handler": "interview_message",
+        "desc": "envia resposta do funcionário e recebe próxima pergunta da IA"
+      },
+      {
+        "path": "/interview/<employee_id>/generate-sop",
+        "method": "POST",
+        "handler": "generate_sop",
+        "desc": "IA consolida entrevista em SOP estruturado"
+      },
+      {
+        "path": "/sops",
+        "method": "GET",
+        "handler": "sop_library",
+        "desc": "biblioteca de SOPs com busca"
+      },
+      {
+        "path": "/sops/<id>",
+        "method": "GET",
+        "handler": "sop_detail",
+        "desc": "visualizar SOP completo"
+      },
+      {
+        "path": "/sops/<id>/export",
+        "method": "GET",
+        "handler": "sop_export",
+        "desc": "exportar SOP como PDF ou Markdown"
+      },
+      {
+        "path": "/sops/<id>/share",
+        "method": "POST",
+        "handler": "sop_share",
+        "desc": "gera link público temporário"
+      },
+      {
+        "path": "/s/<token>",
+        "method": "GET",
+        "handler": "sop_public",
+        "desc": "visualização pública do SOP via token"
+      },
+      {
+        "path": "/checklist/<employee_id>",
+        "method": "GET|PATCH",
+        "handler": "checklist",
+        "desc": "checklist de offboarding com toggle de itens"
+      }
+    ],
+    "env_vars": [
+      "SECRET_KEY",
+      "DATABASE_URL",
+      "ANTHROPIC_API_KEY",
+      "MAIL_SERVER",
+      "MAIL_USERNAME",
+      "MAIL_PASSWORD"
+    ],
+    "pricing_plan": {
+      "free": "até 2 funcionários em offboarding, 5 SOPs armazenados, exportação Markdown",
+      "pro": "funcionários ilimitados, SOPs ilimitados, exportação PDF, links compartilháveis, suporte prioritário — R$67/mês"
+    }
+  },
+  "build_summary": "MVP completo criado com 15 arquivos. O **SairSemDor** é uma aplicação Flask funcional com: `app.py` (~340 linhas) com todas as 15 rotas da spec, init automático do SQLite com 6 tabelas, auth com hash werkzeug, decorador `login_required`, chat de entrevista com IA via htmx (chamadas à API Claude com fallback demo sem API key), geração de SOP estruturado, biblioteca com busca full-text e filtro por departamento, checklist de offboarding com toggle via htmx, exportação Markdown/PDF, compartilhamento via link público temporário (7 dias), dashboard com métricas — tudo com 12 templates Tailwind+htmx, `requirements.txt`, `.env.example`, `README.md`, e `landing.html` estático deployável. Para rodar: `pip install -r requirements.txt && python app.py`.",
+  "validation": {
+    "ok": true,
+    "missing_files": [],
+    "py_files": [
+      "app.py"
+    ],
+    "html_files": [
+      "landing.html",
+      "templates\\base.html",
+      "templates\\landing.html",
+      "templates\\login.html",
+      "templates\\register.html",
+      "templates\\dashboard.html",
+      "templates\\employees.html",
+      "templates\\interview.html",
+      "templates\\_message_pair.html",
+      "templates\\sop_library.html",
+      "templates\\sop_detail.html",
+      "templates\\sop_print.html",
+      "templates\\sop_public.html",
+      "templates\\checklist.html",
+      "templates\\_checklist_items.html"
+    ],
+    "compile_errors": [],
+    "total_size_bytes": 83931,
+    "file_count": 20
+  }
+}

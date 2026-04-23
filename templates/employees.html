@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Funcionários — SairSemDor{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold">Funcionários</h1>
+</div>
+
+<div class="bg-gray-900 border border-gray-800 rounded-lg p-6 mb-8">
+    <h3 class="font-semibold mb-4">Adicionar Funcionário</h3>
+    <form method="POST" class="grid md:grid-cols-4 gap-4">
+        <input type="text" name="name" placeholder="Nome completo" required
+               class="bg-gray-800 border border-gray-700 rounded px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none">
+        <input type="text" name="role" placeholder="Cargo"
+               class="bg-gray-800 border border-gray-700 rounded px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none">
+        <input type="text" name="department" placeholder="Departamento"
+               class="bg-gray-800 border border-gray-700 rounded px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none">
+        <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2 rounded transition text-sm">
+            Adicionar
+        </button>
+    </form>
+</div>
+
+<div class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden">
+    <table class="w-full text-sm">
+        <thead class="bg-gray-800/50">
+            <tr>
+                <th class="text-left px-4 py-3 text-gray-400 font-medium">Nome</th>
+                <th class="text-left px-4 py-3 text-gray-400 font-medium">Cargo</th>
+                <th class="text-left px-4 py-3 text-gray-400 font-medium">Departamento</th>
+                <th class="text-left px-4 py-3 text-gray-400 font-medium">Status</th>
+                <th class="px-4 py-3"></th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-800">
+            {% for emp in employees %}
+            <tr class="hover:bg-gray-800/30">
+                <td class="px-4 py-3 font-medium">{{ emp.name }}</td>
+                <td class="px-4 py-3 text-gray-400">{{ emp.role }}</td>
+                <td class="px-4 py-3 text-gray-400">{{ emp.department }}</td>
+                <td class="px-4 py-3">
+                    {% if emp.status == 'active' %}
+                    <span class="px-2 py-0.5 rounded text-xs bg-emerald-900/50 text-emerald-400 border border-emerald-800">ativo</span>
+                    {% elif emp.status == 'offboarding' %}
+                    <span class="px-2 py-0.5 rounded text-xs bg-yellow-900/50 text-yellow-400 border border-yellow-800">offboarding</span>
+                    {% else %}
+                    <span class="px-2 py-0.5 rounded text-xs bg-red-900/50 text-red-400 border border-red-800">desligado</span>
+                    {% endif %}
+                </td>
+                <td class="px-4 py-3 text-right">
+                    {% if emp.status == 'active' %}
+                    <form method="POST" action="{{ url_for('start_offboard', id=emp.id) }}" class="inline-flex items-center gap-2">
+                        <input type="date" name="exit_date" class="bg-gray-800 border border-gray-700 rounded px-2 py-1 text-xs focus:outline-none">
+                        <button type="submit" class="text-yellow-400 hover:text-yellow-300 text-xs font-medium">Iniciar Offboarding</button>
+                    </form>
+                    {% else %}
+                    <div class="space-x-2">
+                        <a href="{{ url_for('interview_ui', employee_id=emp.id) }}" class="text-emerald-400 hover:underline text-xs">Entrevista</a>
+                        <a href="{{ url_for('checklist', employee_id=emp.id) }}" class="text-blue-400 hover:underline text-xs">Checklist</a>
+                    </div>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="px-4 py-8 text-center text-gray-500">Nenhum funcionário cadastrado.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

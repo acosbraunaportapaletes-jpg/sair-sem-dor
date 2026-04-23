@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ sop.title }} — SairSemDor{% endblock %}
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <div class="flex items-start justify-between mb-6">
+        <div>
+            <h1 class="text-2xl font-bold">{{ sop.title }}</h1>
+            <p class="text-gray-400 text-sm">{{ sop.emp_name }} · {{ sop.emp_role }} · {{ sop.department }}</p>
+        </div>
+        <div class="flex gap-2">
+            <a href="{{ url_for('sop_export', id=sop.id, format='markdown') }}"
+               class="bg-gray-700 hover:bg-gray-600 text-white text-xs px-3 py-2 rounded transition">Markdown</a>
+            <a href="{{ url_for('sop_export', id=sop.id, format='pdf') }}" target="_blank"
+               class="bg-gray-700 hover:bg-gray-600 text-white text-xs px-3 py-2 rounded transition">PDF</a>
+            <button hx-post="{{ url_for('sop_share', id=sop.id) }}"
+                    hx-target="#share-result"
+                    class="bg-blue-600 hover:bg-blue-500 text-white text-xs px-3 py-2 rounded transition">
+                Compartilhar
+            </button>
+        </div>
+    </div>
+    <div id="share-result"></div>
+    <div class="bg-gray-900 border border-gray-800 rounded-lg p-6 prose prose-invert prose-sm max-w-none">
+        {{ sop.content|nl2br }}
+    </div>
+    <p class="text-xs text-gray-600 mt-4">Criado em {{ sop.created_at[:16] }} · Atualizado em {{ sop.updated_at[:16] }}</p>
+</div>
+{% endblock %}

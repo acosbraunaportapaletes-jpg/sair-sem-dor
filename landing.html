@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SairSemDor — Extraia o conhecimento do seu time</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #0a0a0a; color: #e5e5e5; min-height: 100vh; }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+        nav { padding: 20px 0; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 20px; font-weight: 700; color: #34d399; text-decoration: none; }
+        .nav-link { color: #a3a3a3; text-decoration: none; font-size: 14px; transition: color .2s; }
+        .nav-link:hover { color: #fff; }
+        .hero { text-align: center; padding: 120px 0 80px; }
+        .hero h1 { font-size: 56px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+        .hero h1 .green { color: #34d399; }
+        .hero p { font-size: 20px; color: #a3a3a3; max-width: 520px; margin: 0 auto 40px; }
+        .cta { display: inline-block; background: #059669; color: #fff; font-size: 16px; font-weight: 600; padding: 14px 36px; border-radius: 8px; text-decoration: none; transition: background .2s; }
+        .cta:hover { background: #10b981; }
+        .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0 0 100px; }
+        @media (max-width: 768px) { .features { grid-template-columns: 1fr; } .hero h1 { font-size: 36px; } }
+        .feature { background: #111; border: 1px solid #222; border-radius: 12px; padding: 32px 24px; }
+        .feature .icon { font-size: 28px; margin-bottom: 12px; }
+        .feature h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+        .feature p { font-size: 14px; color: #a3a3a3; line-height: 1.5; }
+        footer { text-align: center; padding: 40px 0; border-top: 1px solid #1a1a1a; color: #525252; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="#" class="logo">SairSemDor</a>
+            <a href="/login" class="nav-link">Entrar</a>
+        </nav>
+
+        <section class="hero">
+            <h1>Extraia o <span class="green">conhecimento</span> do seu time antes que ele vá embora</h1>
+            <p>Entrevistas guiadas por IA que transformam conhecimento tácito em SOPs estruturados. Nunca mais perca know-how crítico.</p>
+            <a href="/register" class="cta">Começar Grátis</a>
+        </section>
+
+        <section class="features">
+            <div class="feature">
+                <div class="icon">🎙️</div>
+                <h3>Entrevista Inteligente</h3>
+                <p>IA faz perguntas adaptativas para extrair todo o conhecimento tácito do funcionário em formato estruturado.</p>
+            </div>
+            <div class="feature">
+                <div class="icon">📋</div>
+                <h3>Offboarding Automatizado</h3>
+                <p>Checklist completo por funcionário com prazos, responsáveis e acompanhamento de progresso em tempo real.</p>
+            </div>
+            <div class="feature">
+                <div class="icon">📚</div>
+                <h3>Biblioteca de SOPs</h3>
+                <p>SOPs organizados por departamento com busca full-text. Exporte como PDF ou compartilhe via link temporário.</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">SairSemDor &copy; 2026. Extraia o conhecimento do seu time.</div>
+    </footer>
+</body>
+</html>

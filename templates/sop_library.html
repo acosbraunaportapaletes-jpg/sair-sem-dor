@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Biblioteca de SOPs — SairSemDor{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-6">Biblioteca de SOPs</h1>
+
+<form method="GET" class="flex gap-3 mb-6">
+    <input type="text" name="q" value="{{ q }}" placeholder="Buscar SOPs..."
+           class="flex-1 bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none">
+    <select name="department" class="bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm focus:outline-none">
+        <option value="">Todos os departamentos</option>
+        {% for d in departments %}
+        <option value="{{ d.department }}" {% if dept == d.department %}selected{% endif %}>{{ d.department }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded text-sm transition">Buscar</button>
+</form>
+
+<div class="grid md:grid-cols-2 gap-4">
+    {% for sop in sops %}
+    <a href="{{ url_for('sop_detail', id=sop.id) }}"
+       class="bg-gray-900 border border-gray-800 rounded-lg p-5 hover:border-emerald-700 transition block">
+        <h3 class="font-semibold mb-1 text-emerald-400">{{ sop.title }}</h3>
+        <p class="text-xs text-gray-500 mb-2">{{ sop.emp_name }} · {{ sop.department }} · {{ sop.created_at[:10] }}</p>
+        <p class="text-sm text-gray-400 line-clamp-3">{{ sop.content[:200] }}...</p>
+    </a>
+    {% else %}
+    <div class="col-span-2 text-center text-gray-500 py-12">
+        Nenhum SOP encontrado. Realize uma entrevista para gerar SOPs.
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

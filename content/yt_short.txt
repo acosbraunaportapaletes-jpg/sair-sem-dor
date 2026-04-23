@@ -1,0 +1,58 @@
+# 🎬 YouTube Short — SairSemDor
+
+**Duração estimada:** 50s
+
+---
+
+**[0-3s — PATTERN INTERRUPT]**
+
+🎙️ *"O funcionário mais importante da sua empresa pediu demissão. E levou TUDO com ele."*
+
+[B-ROLL: cadeira de escritório girando vazia]
+
+**[CORTE]**
+
+---
+
+**[BEAT 1 — O Problema] (3-15s)**
+
+"Aquele processo que só ele sabia? Perdido. Aquele cliente que só ele gerenciava? Caos. 70% do conhecimento crítico de uma empresa está na cabeça das pessoas — não em documento nenhum."
+
+[B-ROLL: tela de chat corporativo com mensagens tipo "alguém sabe como faz X?" sem resposta]
+
+**[CORTE]**
+
+---
+
+**[BEAT 2 — A Dor Real] (15-30s)**
+
+"E sabe o pior? Você só descobre o que perdeu DEPOIS que a pessoa já foi. Aí começa a correria: refazer, adivinhar, improvisar. Semanas de retrabalho. Dinheiro jogado fora."
+
+[B-ROLL: equipe em reunião com expressões de frustração, post-its por todo lado]
+
+**[CORTE]**
+
+---
+
+**[BEAT 3 — A Solução] (30-47s)**
+
+"O SairSemDor extrai o conhecimento do seu time de forma estruturada — ANTES que alguém vá embora. Entrevistas guiadas, documentação automática e uma base que fica com a empresa pra sempre."
+
+[B-ROLL: dashboard organizado com fluxos documentados, seta de "conhecimento" entrando num cofre digital]
+
+**[CORTE]**
+
+---
+
+**[CTA] (47-53s)**
+
+"Link na bio. Porque talento vai embora — conhecimento não precisa ir junto."
+
+[B-ROLL: logo SairSemDor + QR code / link animado]
+
+---
+
+**Notas de produção:**
+- Tom: direto, urgente, sem ser agressivo
+- Enquadramento: talking head centralizado, cortes secos
+- Música: lo-fi tenso nos primeiros 30s, resolve pra algo mais leve no Beat 3

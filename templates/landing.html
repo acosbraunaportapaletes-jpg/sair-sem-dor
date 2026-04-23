@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}SairSemDor — Extraia o conhecimento do seu time{% endblock %}
+{% block content %}
+<div class="min-h-[80vh] flex flex-col items-center justify-center text-center">
+    <h1 class="text-5xl font-bold mb-4">
+        <span class="text-emerald-400">Sair</span>Sem<span class="text-emerald-400">Dor</span>
+    </h1>
+    <p class="text-xl text-gray-400 mb-8 max-w-lg">
+        Extraia o conhecimento do seu time antes que ele vá embora.
+    </p>
+    <div class="grid md:grid-cols-3 gap-6 mb-12 max-w-3xl text-left">
+        <div class="bg-gray-900 border border-gray-800 rounded-lg p-6">
+            <div class="text-2xl mb-2">🎙️</div>
+            <h3 class="font-semibold mb-1">Entrevista com IA</h3>
+            <p class="text-sm text-gray-400">Wizard guiado por IA que extrai conhecimento tácito em formato SOP estruturado.</p>
+        </div>
+        <div class="bg-gray-900 border border-gray-800 rounded-lg p-6">
+            <div class="text-2xl mb-2">📋</div>
+            <h3 class="font-semibold mb-1">Offboarding Completo</h3>
+            <p class="text-sm text-gray-400">Checklist automático por funcionário com prazos, responsáveis e status.</p>
+        </div>
+        <div class="bg-gray-900 border border-gray-800 rounded-lg p-6">
+            <div class="text-2xl mb-2">📚</div>
+            <h3 class="font-semibold mb-1">Biblioteca de SOPs</h3>
+            <p class="text-sm text-gray-400">Busque, exporte e compartilhe SOPs organizados por departamento.</p>
+        </div>
+    </div>
+    <div class="flex gap-4">
+        <a href="{{ url_for('register') }}" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-8 py-3 rounded-lg transition">
+            Começar Grátis
+        </a>
+        <a href="{{ url_for('login') }}" class="border border-gray-700 hover:border-gray-500 text-gray-300 px-8 py-3 rounded-lg transition">
+            Entrar
+        </a>
+    </div>
+</div>
+{% endblock %}
